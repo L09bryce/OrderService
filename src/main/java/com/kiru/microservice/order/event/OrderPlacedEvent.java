@@ -14,10 +14,10 @@ import org.apache.avro.message.SchemaStore;
 
 @org.apache.avro.specific.AvroGenerated
 public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBase implements org.apache.avro.specific.SpecificRecord {
-  private static final long serialVersionUID = 4865194609738678905L;
+  private static final long serialVersionUID = -6256485557168878940L;
 
 
-  public static final org.apache.avro.Schema SCHEMA$ = JsonSchemaParser.parseInternal("{\"type\":\"record\",\"name\":\"OrderPlacedEvent\",\"namespace\":\"com.kiru.microservice.order.event\",\"fields\":[{\"name\":\"orderNumber\",\"type\":\"string\"},{\"name\":\"email\",\"type\":\"string\"},{\"name\":\"firstName\",\"type\":\"string\"},{\"name\":\"lastName\",\"type\":\"string\"}]}");
+  public static final org.apache.avro.Schema SCHEMA$ = JsonSchemaParser.parseInternal("{\"type\":\"record\",\"name\":\"OrderPlacedEvent\",\"namespace\":\"com.kiru.microservice.order.event\",\"fields\":[{\"name\":\"orderNumber\",\"type\":\"string\"},{\"name\":\"email\",\"type\":\"string\"},{\"name\":\"firstName\",\"type\":\"string\"},{\"name\":\"lastName\",\"type\":\"string\"},{\"name\":\"eventId\",\"type\":\"string\",\"default\":\"\"}]}");
   public static org.apache.avro.Schema getClassSchema() { return SCHEMA$; }
 
   private static final SpecificData MODEL$ = new SpecificData();
@@ -77,6 +77,7 @@ public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBas
   private java.lang.CharSequence email;
   private java.lang.CharSequence firstName;
   private java.lang.CharSequence lastName;
+  private java.lang.CharSequence eventId;
 
   /**
    * Default constructor.  Note that this does not initialize fields
@@ -91,12 +92,14 @@ public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBas
    * @param email The new value for email
    * @param firstName The new value for firstName
    * @param lastName The new value for lastName
+   * @param eventId The new value for eventId
    */
-  public OrderPlacedEvent(java.lang.CharSequence orderNumber, java.lang.CharSequence email, java.lang.CharSequence firstName, java.lang.CharSequence lastName) {
+  public OrderPlacedEvent(java.lang.CharSequence orderNumber, java.lang.CharSequence email, java.lang.CharSequence firstName, java.lang.CharSequence lastName, java.lang.CharSequence eventId) {
     this.orderNumber = orderNumber;
     this.email = email;
     this.firstName = firstName;
     this.lastName = lastName;
+    this.eventId = eventId;
   }
 
   @Override
@@ -113,6 +116,7 @@ public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBas
     case 1: return email;
     case 2: return firstName;
     case 3: return lastName;
+    case 4: return eventId;
     default: throw new IndexOutOfBoundsException("Invalid index: " + field$);
     }
   }
@@ -126,6 +130,7 @@ public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBas
     case 1: email = (java.lang.CharSequence)value$; break;
     case 2: firstName = (java.lang.CharSequence)value$; break;
     case 3: lastName = (java.lang.CharSequence)value$; break;
+    case 4: eventId = (java.lang.CharSequence)value$; break;
     default: throw new IndexOutOfBoundsException("Invalid index: " + field$);
     }
   }
@@ -199,6 +204,23 @@ public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBas
   }
 
   /**
+   * Gets the value of the 'eventId' field.
+   * @return The value of the 'eventId' field.
+   */
+  public java.lang.CharSequence getEventId() {
+    return eventId;
+  }
+
+
+  /**
+   * Sets the value of the 'eventId' field.
+   * @param value the value to set.
+   */
+  public void setEventId(java.lang.CharSequence value) {
+    this.eventId = value;
+  }
+
+  /**
    * Creates a new OrderPlacedEvent RecordBuilder.
    * @return A new OrderPlacedEvent RecordBuilder
    */
@@ -243,6 +265,7 @@ public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBas
     private java.lang.CharSequence email;
     private java.lang.CharSequence firstName;
     private java.lang.CharSequence lastName;
+    private java.lang.CharSequence eventId;
 
     /** Creates a new Builder */
     private Builder() {
@@ -271,6 +294,10 @@ public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBas
         this.lastName = data().deepCopy(fields()[3].schema(), other.lastName);
         fieldSetFlags()[3] = other.fieldSetFlags()[3];
       }
+      if (isValidValue(fields()[4], other.eventId)) {
+        this.eventId = data().deepCopy(fields()[4].schema(), other.eventId);
+        fieldSetFlags()[4] = other.fieldSetFlags()[4];
+      }
     }
 
     /**
@@ -294,6 +321,10 @@ public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBas
       if (isValidValue(fields()[3], other.lastName)) {
         this.lastName = data().deepCopy(fields()[3].schema(), other.lastName);
         fieldSetFlags()[3] = true;
+      }
+      if (isValidValue(fields()[4], other.eventId)) {
+        this.eventId = data().deepCopy(fields()[4].schema(), other.eventId);
+        fieldSetFlags()[4] = true;
       }
     }
 
@@ -457,6 +488,46 @@ public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBas
       return this;
     }
 
+    /**
+      * Gets the value of the 'eventId' field.
+      * @return The value.
+      */
+    public java.lang.CharSequence getEventId() {
+      return eventId;
+    }
+
+
+    /**
+      * Sets the value of the 'eventId' field.
+      * @param value The value of 'eventId'.
+      * @return This builder.
+      */
+    public com.kiru.microservice.order.event.OrderPlacedEvent.Builder setEventId(java.lang.CharSequence value) {
+      validate(fields()[4], value);
+      this.eventId = value;
+      fieldSetFlags()[4] = true;
+      return this;
+    }
+
+    /**
+      * Checks whether the 'eventId' field has been set.
+      * @return True if the 'eventId' field has been set, false otherwise.
+      */
+    public boolean hasEventId() {
+      return fieldSetFlags()[4];
+    }
+
+
+    /**
+      * Clears the value of the 'eventId' field.
+      * @return This builder.
+      */
+    public com.kiru.microservice.order.event.OrderPlacedEvent.Builder clearEventId() {
+      eventId = null;
+      fieldSetFlags()[4] = false;
+      return this;
+    }
+
     @Override
     @SuppressWarnings("unchecked")
     public OrderPlacedEvent build() {
@@ -466,6 +537,7 @@ public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBas
         record.email = fieldSetFlags()[1] ? this.email : (java.lang.CharSequence) defaultValue(fields()[1]);
         record.firstName = fieldSetFlags()[2] ? this.firstName : (java.lang.CharSequence) defaultValue(fields()[2]);
         record.lastName = fieldSetFlags()[3] ? this.lastName : (java.lang.CharSequence) defaultValue(fields()[3]);
+        record.eventId = fieldSetFlags()[4] ? this.eventId : (java.lang.CharSequence) defaultValue(fields()[4]);
         return record;
       } catch (org.apache.avro.AvroMissingFieldException e) {
         throw e;
@@ -506,6 +578,8 @@ public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBas
 
     out.writeString(this.lastName);
 
+    out.writeString(this.eventId);
+
   }
 
   @Override public void customDecode(org.apache.avro.io.ResolvingDecoder in)
@@ -521,8 +595,10 @@ public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBas
 
       this.lastName = in.readString(this.lastName instanceof Utf8 ? (Utf8)this.lastName : null);
 
+      this.eventId = in.readString(this.eventId instanceof Utf8 ? (Utf8)this.eventId : null);
+
     } else {
-      for (int i = 0; i < 4; i++) {
+      for (int i = 0; i < 5; i++) {
         switch (fieldOrder[i].pos()) {
         case 0:
           this.orderNumber = in.readString(this.orderNumber instanceof Utf8 ? (Utf8)this.orderNumber : null);
@@ -540,6 +616,10 @@ public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBas
           this.lastName = in.readString(this.lastName instanceof Utf8 ? (Utf8)this.lastName : null);
           break;
 
+        case 4:
+          this.eventId = in.readString(this.eventId instanceof Utf8 ? (Utf8)this.eventId : null);
+          break;
+
         default:
           throw new java.io.IOException("Corrupt ResolvingDecoder.");
         }
@@ -554,6 +634,7 @@ public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBas
     result = 31 * result + (this.email == null ? 0 : this.email.hashCode());
     result = 31 * result + (this.firstName == null ? 0 : this.firstName.hashCode());
     result = 31 * result + (this.lastName == null ? 0 : this.lastName.hashCode());
+    result = 31 * result + (this.eventId == null ? 0 : this.eventId.hashCode());
     return result;
   }
 
@@ -576,6 +657,9 @@ public class OrderPlacedEvent extends org.apache.avro.specific.SpecificRecordBas
       return false;
     }
     if (Utf8.compareSequences(this.lastName, other.lastName) != 0) {
+      return false;
+    }
+    if (Utf8.compareSequences(this.eventId, other.eventId) != 0) {
       return false;
     }
     return true;
