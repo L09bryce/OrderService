@@ -51,17 +51,17 @@ public class OrderService {
             orderPlacedEvent.setEmail(orderRequest.userDetails().email());
             orderPlacedEvent.setFirstName(orderRequest.userDetails().firstName());
             orderPlacedEvent.setLastName(orderRequest.userDetails().lastName());
-            log.info("Start - Sending OrderPlacedEvent {} to Kafka topic order-placed", orderPlacedEvent);
+            log.info("Start - Sending OrderPlacedEvent {} to Kafka topic order-placed-topic", orderPlacedEvent);
             try {
-                kafkaTemplate.send("order-placed-topic", orderPlacedEvent)
+                kafkaTemplate.send("order-placed-topic", order.getOrderNumber(), orderPlacedEvent)
                         .whenComplete((result, exception) -> {
                             if (exception != null) {
-                                log.error("Failed to send OrderPlacedEvent {} to Kafka topic order-placed",
+                                log.error("Failed to send OrderPlacedEvent {} to Kafka topic order-placed-topic",
                                         orderPlacedEvent, exception);
                                 return;
                             }
 
-                            log.info("OrderPlacedEvent {} sent to Kafka topic order-placed, partition {}, offset {}",
+                            log.info("OrderPlacedEvent {} sent to Kafka topic order-placed-topic, partition {}, offset {}",
                                     orderPlacedEvent,
                                     result.getRecordMetadata().partition(),
                                     result.getRecordMetadata().offset());
